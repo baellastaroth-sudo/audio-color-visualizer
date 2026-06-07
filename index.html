@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Audio por Colores</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <header>
+        <h1>🎵 VISUALIZADOR DE AUDIO POR COLORES</h1>
+        <p>Grave (Rojo) | Medio (Verde) | Agudo (Azul)</p>
+    </header>
+
+    <main>
+        <!-- Sección de carga -->
+        <section class="upload-section">
+            <label for="audioFile" class="btn-upload">Seleccionar archivo (WAV, MP3, MP4)</label>
+            <input type="file" id="audioFile" accept=".wav,.mp3,.mp4,audio/wav,audio/mpeg,audio/mp4,video/mp4">
+            <span id="fileName">Ningún archivo seleccionado</span>
+        </section>
+
+        <!-- Controles de reproducción -->
+        <section class="controls-section">
+            <div class="controls-container">
+                <button id="btnPlay" class="btn-control" disabled title="Reproducir">▶</button>
+                <button id="btnPause" class="btn-control" disabled title="Pausar">⏸</button>
+                <button id="btnStop" class="btn-control" disabled title="Detener">⏹</button>
+                
+                <span id="timeCurrent" class="time-label">00:00</span>
+                <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0" disabled>
+                <span id="timeTotal" class="time-label">00:00</span>
+            </div>
+            <div id="statusMessage" class="status-message"></div>
+        </section>
+
+        <!-- Canvas EN VIVO (25 barras) - aparece al reproducir -->
+        <section class="visualization-section live-section" id="liveSection" style="display:none;">
+            <div class="section-label">🔴 EN VIVO - 5> BARRAS</div>
+            <canvas id="colorCanvasLive"></canvas>
+            <div id="liveStats" class="stats-bar"></div>
+        </section>
+
+        <!-- Canvas ANÁLISIS COMPLETO (2000 barras) - siempre visible -->
+        <section class="visualization-section static-section" id="staticSection">
+            <div class="section-label">📊 ANÁLISIS COMPLETO - 2000 BARRAS</div>
+            <canvas id="colorCanvas"></canvas>
+            <div id="staticStats" class="stats-bar"></div>
+        </section>
+
+        <!-- Leyenda -->
+        <section class="legend-section">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ff3333;"></div>
+                <div class="legend-text">
+                    <strong>GRAVE (Rojo)</strong>
+                    <span>Por debajo de Do3</span>
+                    <span>Contrabajo, bajo, voces graves</span>
+                </div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #00cc44;"></div>
+                <div class="legend-text">
+                    <strong>MEDIO (Verde)</strong>
+                    <span>Entre La3 y Do4</span>
+                    <span>Piano central, voces tenor/barítono</span>
+                </div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #0066ff;"></div>
+                <div class="legend-text">
+                    <strong>AGUDO (Azul)</strong>
+                    <span>Por encima de Do5</span>
+                    <span>Violín, flauta, voces soprano</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Visualizador de Audio por Registros Musicales</p>
+    </footer>
+
+    <script src="js/audioPlayer.js"></script>
+    <script src="js/audioAnalyzer.js"></script>
+    <script src="js/colorMapper.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
